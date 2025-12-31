@@ -1,0 +1,545 @@
+#ui-container {
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+#sidebar {
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    width: 200px;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+#sidebar ul {
+    list-style: none;
+}
+
+#sidebar li {
+    margin-bottom: 10px;
+}
+
+#sidebar a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+#sidebar a:hover {
+    color: #fff;
+}
+
+#controls {
+    pointer-events: auto;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.view-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.view-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.info-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.info-panel.active {
+    opacity: 1;
+}
+
+/* Content Overlay */
+#content-overlay {
+    position: absolute;
+    top: 0;
+    left: 240px;
+    /* Sidebar width + padding */
+    right: 0;
+    bottom: 0;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    /* Let clicks pass through to canvas by default */
+    overflow: hidden;
+}
+
+.content-section {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+    height: 100%;
+    pointer-events: none;
+    /* Allow clicks to pass through empty areas */
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.content-section.active {
+    display: flex;
+}
+
+.hero-content,
+.glass-card {
+    pointer-events: auto;
+    /* Enable clicks only on actual content */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Text Layout (No Boxes) */
+.glass-card {
+    display: contents;
+    /* Remove wrapper influence */
+}
+
+/* Skills Grid Layout */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.skill-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+    text-shadow: none;
+}
+
+.skill-card p {
+    font-size: 1rem;
+    color: #ccc;
+    margin: 0;
+    text-shadow: none;
+}
+
+/* Interactive Hover Effects */
+.skill-card:hover,
+.project-card:hover,
+.contact-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.skill-card:hover h3,
+.project-card:hover h3,
+.contact-item:hover .value {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Removed Animations */
+
+/* Typography & Elements (System Default) */
+h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #fff;
+    background: none;
+    -webkit-text-fill-color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    border-bottom: none;
+    padding-bottom: 0;
+    display: block;
+    text-transform: none;
+    letter-spacing: normal;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: sans-serif;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 600;
+    font-family: sans-serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    font-family: sans-serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    max-width: 600px;
+}
+
+/* Hero Section */
+.hero-content {
+    text-align: left;
+    max-width: 600px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #94a3b8;
+    margin-bottom: 2rem;
+}
+
+.cta-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.cta-btn {
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cta-btn.primary {
+    background: #fff;
+    color: #000;
+    border: none;
+    box-shadow: none;
+}
+
+.cta-btn.primary:hover {
+    background: #e2e8f0;
+    transform: none;
+    box-shadow: none;
+}
+
+.cta-btn.secondary {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    backdrop-filter: none;
+}
+
+.cta-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    color: #fff;
+}
+
+/* Skills List Styles Removed (Replaced by Grid) */
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.project-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    text-shadow: none;
+}
+
+.project-card p {
+    font-size: 1rem;
+    color: #ccc;
+    text-shadow: none;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+/* Contact Links */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.contact-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.contact-item .label {
+    font-weight: 600;
+    color: #94a3b8;
+    width: 80px;
+    text-shadow: none;
+}
+
+.contact-item .value {
+    color: #38bdf8;
+    text-shadow: none;
+    font-size: 1rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #content-overlay {
+        left: 0;
+        padding: 20px;
+        top: 60px;
+        /* Space for mobile menu if needed, or just top padding */
+    }
+
+    #sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        border-radius: 0;
+        z-index: 100;
+        justify-content: center;
+    }
+
+    #sidebar ul {
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+    }
+
+    #sidebar li {
+        margin: 0;
+    }
+
+    .logo {
+        display: none;
+        /* Hide logo on mobile bottom bar to save space */
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* About Section Grid */
+.about-grid {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.about-image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #3b82f6;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+@media (max-width: 768px) {
+    .about-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.about-text {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 30px;
+    backdrop-filter: blur(5px);
+    flex: 1;
+}
+
+/* HUD Style for Skills - Removed for Global Minimal Theme */
+
+/* Slide-in Animation for Projects */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#projects .project-card {
+    animation: slideInRight 0.6s ease-out backwards;
+}
+
+#projects .project-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+#projects .project-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+#projects .project-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Contact Section Minimal */
+/* Contact Section Minimal - Inherits from global */
+/* Custom Cursor */
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+}
+
+#cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+}
+
+#cursor.active {
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+#cursor-follower.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: transparent;
+}
+
+@media (hover: none) {
+
+    #cursor,
+    #cursor-follower {
+        display: none;
+    }
+
+    body {
+        cursor: auto !important;
+    }
+}
+
+
+/* HUD Style for Skills (Restored) - Removed for Global Glow Theme */

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMW M4 Portfolio</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/ui.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <canvas id="webgl-canvas"></canvas>
+        <div id="ui-container">
+            <nav id="sidebar">
+                <div class="logo">BMW M4</div>
+                <ul>
+                    <li><a href="#home" data-section="home">Home</a></li>
+                    <li><a href="#about" data-section="about">About</a></li>
+                    <li><a href="#skills" data-section="skills">Skills</a></li>
+                    <li><a href="#projects" data-section="projects">Projects</a></li>
+                    <li><a href="#contact" data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div id="controls">
+                <button class="view-btn" data-view="front">Front</button>
+                <button class="view-btn" data-view="side">Side</button>
+                <button class="view-btn" data-view="top">Top</button>
+                <button class="view-btn" data-view="interior">Interior</button>
+            </div>
+
+            <div id="info-panel" class="info-panel">
+                <!-- Dynamic Content -->
+            </div>
+
+            <div id="content-overlay">
+                <section id="home" class="content-section active">
+                    <div class="hero-content">
+                        <h1>Abhijit Pradhan</h1>
+                        <p class="subtitle">Aspiring Full-Stack Developer | MCA Student</p>
+                        <div class="cta-group">
+                            <a href="#projects" class="cta-btn primary" data-section="projects">View Work</a>
+                            <a href="Abhijit_Pradhan_CV.pdf" download class="cta-btn secondary">Download CV</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="about" class="content-section">
+                    <div class="glass-card">
+                        <h2>About Me</h2>
+                        <div class="about-grid">
+                            <div class="about-image">
+                                <img src="/public/ab1.jpg" alt="Abhijit Pradhan">
+                            </div>
+                            <div class="about-text">
+                                <p>
+                                    I’m an MCA student passionate about full-stack development, building responsive and
+                                    interactive web
+                                    applications, and continuously learning new technologies to improve my skills.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="skills" class="content-section">
+                    <div class="glass-card">
+                        <h2>Skills</h2>
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <h3>Frontend</h3>
+                                <p>HTML, CSS, JavaScript</p>
+                            </div>
+                            <div class="skill-card">
+                                <h3>Languages</h3>
+                                <p>Java, C, Python</p>
+                            </div>
+                            <div class="skill-card">
+                                <h3>Tools</h3>
+                                <p>Git, GitHub, VS Code</p>
+                            </div>
+                            <div class="skill-card">
+                                <h3>Soft Skills</h3>
+                                <p>Teamwork, Communication</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="projects" class="content-section">
+                    <div class="glass-card">
+                        <h2>Projects</h2>
+                        <div class="projects-grid">
+                            <div class="project-card">
+                                <h3>Portfolio Website</h3>
+                                <p>A responsive personal website built with HTML, CSS, JavaScript, and AOS animations.
+                                </p>
+                            </div>
+                            <div class="project-card">
+                                <h3>Task Manager App</h3>
+                                <p>A localStorage-based to-do list app built to manage daily tasks efficiently.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="contact" class="content-section">
+                    <div class="glass-card">
+                        <h2>Contact Me</h2>
+                        <div class="contact-links">
+                            <a href="mailto:abhijittapu65615@gmail.com" class="contact-item">
+                                <span class="label">Email</span>
+                                <span class="value">abhijittapu65615@gmail.com</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/abhijit-pradhan-87382b261/" target="_blank"
+                                class="contact-item">
+                                <span class="label">LinkedIn</span>
+                                <span class="value">abhijit-pradhan</span>
+                            </a>
+                            <a href="https://github.com/abhijit280" target="_blank" class="contact-item">
+                                <span class="label">GitHub</span>
+                                <span class="value">abhijit280</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
