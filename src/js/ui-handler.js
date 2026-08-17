@@ -1,8 +1,30 @@
 import { moveCamera, cameraViews } from './camera-controls.js';
+import { setSkyMode } from './three-setup.js';
 
 export function initUI() {
+    // Sky Mode Toggle
+    const skyToggleBtn = document.getElementById('sky-toggle-btn');
+    if (skyToggleBtn) {
+        let currentMode = 'evening';
+        skyToggleBtn.addEventListener('click', () => {
+            if (currentMode === 'evening') {
+                setSkyMode('day');
+                currentMode = 'day';
+                skyToggleBtn.innerHTML = '🌙 Evening Mode';
+                skyToggleBtn.style.borderColor = '#facc15';
+                skyToggleBtn.style.color = '#facc15';
+            } else {
+                setSkyMode('evening');
+                currentMode = 'evening';
+                skyToggleBtn.innerHTML = '☀️ Day Mode';
+                skyToggleBtn.style.borderColor = '#38bdf8';
+                skyToggleBtn.style.color = '#38bdf8';
+            }
+        });
+    }
+
     // Camera View Controls
-    const viewButtons = document.querySelectorAll('.view-btn');
+    const viewButtons = document.querySelectorAll('.view-btn:not(#sky-toggle-btn)');
     viewButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             const view = e.target.dataset.view;
