@@ -101,12 +101,13 @@
     display: none;
     width: 100%;
     max-width: 1000px;
-    height: 100%;
-    pointer-events: none;
-    /* Allow clicks to pass through empty areas */
+    max-height: 85vh;
+    overflow-y: auto;
+    pointer-events: auto;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     animation: fadeIn 0.5s ease-out;
+    padding-right: 10px;
 }
 
 .content-section.active {
@@ -119,29 +120,109 @@
     /* Enable clicks only on actual content */
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Education Grid & Card Styles */
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
 }
 
-/* Floating Text Layout (No Boxes) */
-.glass-card {
-    display: contents;
-    /* Remove wrapper influence */
+.education-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.education-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.education-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.education-card h3 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin: 0;
+}
+
+.year-badge {
+    background: rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.degree-title {
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+}
+
+.institution-location {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* Badges / Tech Tags */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.tech-tag {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #38bdf8;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 10px;
+    transition: color 0.2s ease;
+}
+
+.project-link:hover {
+    color: #60a5fa;
+    text-decoration: underline;
 }
 
 /* Skills Grid Layout */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
     margin-top: 1rem;
 }
 

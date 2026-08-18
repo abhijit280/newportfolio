@@ -42,6 +42,7 @@ export function initUI() {
     const sectionToView = {
         'home': 'home',
         'about': 'front',
+        'education': 'front',
         'skills': 'interior',
         'projects': 'side',
         'contact': 'top'
